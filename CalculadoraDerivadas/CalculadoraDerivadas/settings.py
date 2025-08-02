@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'appCalDer.apps.AppCalDerConfig'
+    #Other apps
+    'appCalDer.apps.AppcalderConfig'
 ]
 
 MIDDLEWARE = [
