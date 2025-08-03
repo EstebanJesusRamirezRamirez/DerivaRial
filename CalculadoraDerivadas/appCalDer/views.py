@@ -5,7 +5,13 @@ from django.shortcuts import render
 from django.http import HttpRequest, HttpResponse
 
 def index(request: HttpRequest) -> HttpResponse:
-    return HttpResponse("¡Hola, mundo!")
+	return HttpResponse("¡Hola, mundo!")
 
+def LoginPage(request):
+	return render(request, 'LoginPage.html')
+
+
+
+#URLs para TempTests
 def TempTest1(request):
-    return render(request, 'TempTest1.html')
+	return render(request, 'TempTests/TempTest1.html')
