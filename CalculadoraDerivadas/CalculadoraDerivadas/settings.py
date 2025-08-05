@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
         #Other apps
     'bootstrap5',
+    "phonenumber_field",
     'appCalDer.apps.AppcalderConfig'
 ]
 
