@@ -1,0 +1,41 @@
+@font-face{
+	font-family: 'RobotoSlab';
+	src: url(../../resources/font/1Professional/RobotoSlab/RobotoSlab-Regular.ttf) format('truetype'),
+}
+
+@font-face{
+	font-family: 'Scheherazade_New';
+	src: url(../../resources/font/1Professional/Scheherazade_New/ScheherazadeNew-Regular.ttf) format('woff2'),
+}
+@font-face{
+	font-family: 'Tinos';
+	src: url(../../resources/font/1Professional/Tinos/Tinos-Regular.ttf) format('truetype');
+}
+@font-face{
+	font-family: 'Delicious_Handrawn';
+	src: url(../../resources/font/2Calm/Delicious_Handrawn/DeliciousHandrawn-Regular.ttf) format('truetype');
+}
+@font-face{
+	font-family: 'SourGummy';
+	src: url(../../resources/font/2Calm/Sour_Gummy/SourGummy-VariableFont_wdth_wght.ttf) format('truetype');
+}
+@font-face{
+	font-family: 'Atma';
+	src: url(../../resources/font/3Cute/Atma/Atma-Regular.ttf) format('truetype');
+}
+
+@font-face{
+	font-family: 'Jumble';
+	src: url(../../resources/font/3Cute/Jumble/Jumble.ttf) format('truetype');
+}
+
+@font-face{
+	font-family: 'Ravie';
+	src: url(../../resources/font/4Playful/Ravie/Ravie.ttf) format('truetype');
+}
+
+@font-face{
+	font-family: 'Jumble';
+	src: url(../../resources/font/4Playful/Rosewood_Std/Rosewood_Std_Regular.ttf) format('truetype');
+}
+
