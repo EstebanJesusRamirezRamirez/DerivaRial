@@ -7,13 +7,17 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="shortcut icon" type="image/png" href="{% static 'resources/img/Derivada_Simbolo.png' %}">
-	<link rel="stylesheet" href="{% static 'css/LoginStyle.css' %}">
+	<link rel="stylesheet" href="{% static 'css/SiteStyles/1_LoginStyle.css' %}">
 	<title>Iniciar Sesión en DerivaRial</title>
 </head>
 <body>
 	<header>
-		<img src="{% static 'resources/img/Derivada_Simbolo.png' %}", width="100px" height="100px">
-		DerivaRial
+		<div class="header-content">
+			<div class="header-logo">
+				<img src="{% static 'resources/img/Derivada_Simbolo.png' %}", width="50px" height="50px">
+			</div>
+			DerivaRial
+		</div>
 	</header>
 	<nav>
 		
@@ -36,7 +40,8 @@
 			<button type="submit" class="btn btn-primary">Iniciar Sesión</button>
 			¿Has olvidado los datos de tu cuenta?
 			o
-			<button type="submit" class="btn btn-primary">Crear una cuenta</button>
+			<a href= "{% url "CreateAccount" %}" class="btn btn-primary">Crear una cuenta</a>
+			
 		</form>
 	</main>
 	<footer>

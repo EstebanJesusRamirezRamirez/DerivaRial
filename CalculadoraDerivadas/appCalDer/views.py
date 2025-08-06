@@ -4,13 +4,11 @@ from django.shortcuts import render
 
 from django.http import HttpRequest, HttpResponse
 
-def index(request: HttpRequest) -> HttpResponse:
-	return HttpResponse("¡Hola, mundo!")
-
 def LoginPage(request):
-	return render(request, 'LoginPage.html')
+	return render(request, 'SitePages/1LoginPage.html', {})
 
-
+def CreateAccount(request):
+	return render(request, 'SitePages/2CreateAccount.html')
 
 #URLs para TempTests
 def TempTest1(request):
