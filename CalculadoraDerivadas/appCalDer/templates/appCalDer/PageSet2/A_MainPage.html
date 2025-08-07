@@ -1,1 +1,9 @@
-{% extends "base.html" %}
+{% extends "appCalDer/BaseTemplates/0a_BaseTemplate_A.html" %}
+
+{% block title %}{{u.display_name}}{% endblock %}
+	{% block content %}
+		<h1>{{u.display_name}}</h1>
+		{% for item in u.item_set.all %}
+			<li>{{ item.display_name }}</li>
+		{% endfor %}
+	{% endblock %}

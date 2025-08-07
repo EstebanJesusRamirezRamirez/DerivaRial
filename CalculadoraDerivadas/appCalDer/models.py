@@ -6,17 +6,17 @@ from phonenumber_field.modelfields import PhoneNumberField
 # Create your models here.
 
 class Usuario(models.Model):
-	registration_date = models.DateTimeField(auto_now_add=True)
+	display_name = models.CharField(max_length=100, blank=True, null=True, unique=True)
 
 
-class usuarios_datos(models.Model):
+class datos_usuario(models.Model):
 	usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
-	usuario_nombres = models.CharField(max_length=100)
-	usuario_apellidos = models.CharField(max_length=100)
-	usuario_fecha_nacimiento = models.DateField (default="YYYY/MM/DD")
-	usuario_email = models.EmailField ()
+	nombres = models.CharField(max_length=100)
+	apellidos = models.CharField(max_length=100)
+	fecha_nacimiento = models.DateField (default="YYYY/MM/DD")
+	email = models.EmailField ()
 	validators=EmailValidator
-	usuario_telefono = PhoneNumberField(blank=True)
+	telefono = PhoneNumberField(blank=True)
 	registration_date = models.DateTimeField(auto_now=True)
 
 class RecInf(models.Model):
