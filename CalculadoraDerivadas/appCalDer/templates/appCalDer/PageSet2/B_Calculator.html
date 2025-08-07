@@ -4,10 +4,14 @@
 {% block title %}Calculadora de {{u.display_name}} - DerivaRial{% endblock %}Ed
 
 {% block main %}
-	<div class="main-page">
-		<div class="main-img">
-		</div>
-		<div class="main-link">
+	<div action="/Calculadora" class="main-page">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="funcion" placeholder="Ingresa la función a derivar" class="form-control">
+            <p></p>
+            <label for="result">Resultado: </label><input type="text" name="result" class="form-control">
+            <p></p>
+            <button type="submit" class="btn btn-primary">Derivar</button>
 		</div>
 	</div>
 {% endblock %}

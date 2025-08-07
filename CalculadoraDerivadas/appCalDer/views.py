@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .models import Usuario, datos_usuario
 from .forms import CrearNuevoUsuario, AñadirDatosUsuario, LoginForm
-
+from sympy import *
 # Create your views here.
 
 from django.http import HttpRequest, HttpResponse
@@ -63,8 +63,17 @@ def MainPage(request, display_name):
 def baseB(response):
 	return render(response, 'appCalDer/BaseTemplates/0b_BaseTemplate_B.html', {})
 
-def Calculator(request, display_name):
-	return render(request, 'appCalDer/PageSet2/B_Calculator.html', {})
+#def Calculator(response, display_name):
+#	if response.method == 'POST':
+#	u = Usuario.objects.get(display_name=display_name)
+#	return render(response, 'appCalDer/PageSet2/B_Calculator.html', {"u": u})
+
+def Calculator(response, display_name):
+	if response.method == 'POST':
+		form1 = CrearNuevoUsuario()
+	u = Usuario.objects.get(display_name=display_name)
+	return render(response, 'appCalDer/PageSet2/B_Calculator.html', {"u": u})
+
 #URLs para TempTests
 def TempTest1(request):
 	return render(request, 'appCalDer/TempTests/TempTest1.html')
