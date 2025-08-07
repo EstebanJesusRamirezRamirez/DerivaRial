@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .models import Usuario, datos_usuario
-from .forms import CrearNuevoUsuario, AñadirDatosUsuario
+from .forms import CrearNuevoUsuario, AñadirDatosUsuario, LoginForm
 
 # Create your views here.
 
@@ -10,7 +10,22 @@ from django.http import HttpRequest, HttpResponse
 
 #Login/Create Account URLs
 def LoginPage(request):
-	return render(request, 'appCalDer/PageSet1/1LoginPage.html', {})
+	form3= LoginForm(request.POST)
+	if form3.is_valid():
+		display_name = form3.cleaned_data['display_name']
+		contraseña = form3.cleaned_data['contraseña']
+		try:
+			usuario = Usuario.objects.get(display_name=display_name)
+			datos = datos_usuario.objects.get(usuario=usuario)
+			if datos.contraseña == contraseña:
+				return HttpResponseRedirect(reverse("MainPage", args=[usuario.display_name]))
+			else:
+				form3.add_error('contraseña', 'Contraseña incorrecta.')
+		except (Usuario.DoesNotExist, datos_usuario.DoesNotExist):
+			form3.add_error('display_name', 'El usuario no existe.')
+	else:
+		form3 = LoginForm()
+	return render(request, 'registration/login.html', {'form3': form3})
 
 def baseA(response):
 	return render(response, 'appCalDer/BaseTemplates/0a_BaseTemplate_A.html', {})
@@ -30,7 +45,8 @@ def CreateAccount(response):
 				nombres=datos['nombres'],
 				apellidos=datos['apellidos'],
 				fecha_nacimiento=datos['fecha_nacimiento'],
-				email=datos['email']
+				email=datos['email'],
+				contraseña=datos['contraseña']
 			)
 			return HttpResponseRedirect(reverse('MainPage', args=[u.display_name]))
 	else:
@@ -47,6 +63,8 @@ def MainPage(request, display_name):
 def baseB(response):
 	return render(response, 'appCalDer/BaseTemplates/0b_BaseTemplate_B.html', {})
 
+def Calculator(request, display_name):
+	return render(request, 'appCalDer/PageSet2/B_Calculator.html', {})
 #URLs para TempTests
 def TempTest1(request):
 	return render(request, 'appCalDer/TempTests/TempTest1.html')

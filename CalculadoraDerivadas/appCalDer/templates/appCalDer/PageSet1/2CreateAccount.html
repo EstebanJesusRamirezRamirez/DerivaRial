@@ -1,13 +1,18 @@
-{% extends "appCalDer/BaseTemplates/0b_BaseTemplate_B.html" %}
+{% extends "appCalDer/BaseTemplates/0a_BaseTemplate_A.html" %}
 
 {% block title %}Crear cuenta en DerivaRial{% endblock %}
 
 {% block main %}
-	<form method="post">
+	<div class="form_title">
+		Crear una cuenta en DerivaRial
+	</div>
+	<div class="form-group">
+		<form method="post">
 			{% csrf_token %}
-			{{form1}}
-			{{form2}}
+			{{form1.as_ul}}
+			{{form2.as_ul}}
 			<p></p>
-		<button type="submit", class="btn-success">Crear una cuenta</button>
+		<button type="submit", class="btn-success">Crear cuenta</button>
 	</form>
+	</div>
 {% endblock %}

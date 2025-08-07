@@ -1,10 +1,15 @@
-{% extends "appCalDer/BaseTemplates/0a_BaseTemplate_A.html" %}
-
+{% extends "appCalDer/BaseTemplates/0b_BaseTemplate_B.html" %}
+{% load static %}
+{% block Css %} <link rel="stylesheet" href="{% static 'css/SiteStyles/A_SiteStyleA.css' %}"> {% endblock %}
 {% block title %}{{u.display_name}} - DerivaRial{% endblock %}
 
 {% block main %}
-		<h1>{{u.display_name}}</h1>
-{% for item in u.item_set.all %}
-		<li>{{ item.display_name }}</li>
-	{% endfor %}
+	<div class="main-page">
+		<div class="main-img">
+			<img src="{% static 'resources/img/Calculadora.png' %}", width="250px" height="250px">
+		</div>
+		<div class="main-link">
+		<a href= {% url 'Calculator' u.display_name %}> Calculadora </a>
+		</div>
+	</div>
 {% endblock %}

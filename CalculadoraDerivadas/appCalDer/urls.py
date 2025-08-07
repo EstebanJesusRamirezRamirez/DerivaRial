@@ -18,7 +18,7 @@ urlpatterns = [
 	path("MainPage/<str:display_name>", views.MainPage, name="MainPage"),
 	path("MainPage/<str:display_name>", views.baseB, name="baseB"),
     
-
+	path("MainPage/<str:display_name>/Calculator", views.Calculator, name="Calculator"),
     
 
 

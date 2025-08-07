@@ -15,6 +15,7 @@ class datos_usuario(models.Model):
 	fecha_nacimiento = models.DateField (default="YYYY/MM/DD")
 	email = models.EmailField ()
 	validators=EmailValidator
+	contraseña = models.CharField(max_length=100, blank=True, null=True)
 	registration_date = models.DateTimeField(auto_now=True)
 
 class RecInf(models.Model):

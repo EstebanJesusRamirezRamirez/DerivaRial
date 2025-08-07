@@ -17,3 +17,10 @@ class AñadirDatosUsuario(forms.Form):
 	email = forms.EmailField (
 		widget=forms.TextInput(attrs={"placeholder":"Correo Electrónico"}))
 	validators=EmailValidator
+	contraseña = forms.CharField (
+		max_length=100,
+		widget=forms.TextInput(attrs={"placeholder":"Contraseña"}))
+
+class LoginForm(forms.Form):
+    display_name = forms.CharField(max_length=100, label="Nombre de la cuenta")
+    contraseña = forms.CharField(widget=forms.PasswordInput, label="Contraseña")
