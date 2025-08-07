@@ -43,6 +43,9 @@ main {
 		0px 4px 20px 0px rgba(0,0,0,0.75);	
 }
 
+main form{
+	text-align: center;
+}
 footer {
 	margin-left: 10%;
 	margin-right: 10%;
