@@ -12,27 +12,40 @@ from django.http import HttpRequest, HttpResponse
 def LoginPage(request):
 	return render(request, 'appCalDer/PageSet1/1LoginPage.html', {})
 
-def base(response):
+def baseA(response):
 	return render(response, 'appCalDer/BaseTemplates/0a_BaseTemplate_A.html', {})
 
 def CreateAccount(response):
 	if response.method == 'POST':
-		form = CrearNuevoUsuario(response.POST)
-		if form.is_valid():
-			dn = form.cleaned_data['display_name']
-			u = Usuario(display_name=dn)
-			u.save()
-		return HttpResponseRedirect(reverse('MainPage', args=[u.display_name]))
+		form1 = CrearNuevoUsuario(response.POST)
+		form2 = AñadirDatosUsuario(response.POST)
+		if form1.is_valid() and form2.is_valid():
+			#Guardar Usuario
+			dn = form1.cleaned_data['display_name']
+			u = Usuario.objects.create(display_name=dn)
+			#Guardar Datos de Usuario
+			datos = form2.cleaned_data
+			datos_usuario.objects.create(
+				usuario=u,
+				nombres=datos['nombres'],
+				apellidos=datos['apellidos'],
+				fecha_nacimiento=datos['fecha_nacimiento'],
+				email=datos['email']
+			)
+			return HttpResponseRedirect(reverse('MainPage', args=[u.display_name]))
 	else:
-		form = CrearNuevoUsuario()
-
-	return render(response, 'appCalDer/PageSet1/2CreateAccount.html', {'form': form})
+		form1 = CrearNuevoUsuario()
+		form2 = AñadirDatosUsuario()
+	return render(response, 'appCalDer/PageSet1/2CreateAccount.html', {'form1': form1, 'form2': form2})
 
 #Actual Site URLs
 
 def MainPage(request, display_name):
 	u = Usuario.objects.get(display_name=display_name)
 	return render(request, 'appCalDer/PageSet2/A_MainPage.html', {"u": u})
+
+def baseB(response):
+	return render(response, 'appCalDer/BaseTemplates/0b_BaseTemplate_B.html', {})
 
 #URLs para TempTests
 def TempTest1(request):

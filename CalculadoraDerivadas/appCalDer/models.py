@@ -1,7 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import EmailValidator
-from phonenumber_field.modelfields import PhoneNumberField
 
 # Create your models here.
 
@@ -16,7 +15,6 @@ class datos_usuario(models.Model):
 	fecha_nacimiento = models.DateField (default="YYYY/MM/DD")
 	email = models.EmailField ()
 	validators=EmailValidator
-	telefono = PhoneNumberField(blank=True)
 	registration_date = models.DateTimeField(auto_now=True)
 
 class RecInf(models.Model):

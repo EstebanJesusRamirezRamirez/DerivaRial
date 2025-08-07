@@ -6,17 +6,17 @@ urlpatterns = [
     
 	#Login/Create Account URLs
  	path("", views.LoginPage, name="LoginPage"),
-    path("", views.base, name="base"),
+    path("", views.baseA, name="baseA"),
 
 	path("CreateAccount/", views.CreateAccount, name="CreateAccount"),
-	path("CreateAccount/", views.base, name="base"),
+	path("CreateAccount/", views.baseA, name="baseA"),
 
 
 	#Actual Site URLs
 
 	
 	path("MainPage/<str:display_name>", views.MainPage, name="MainPage"),
-	path("MainPage/<str:display_name>", views.base, name="base"),
+	path("MainPage/<str:display_name>", views.baseB, name="baseB"),
     
 
     
